@@ -1,5 +1,3 @@
-# Installation Guide
-
 This guide provides detailed instructions for installing and setting up the Multi-Agent Framework.
 
 ## Table of Contents
