@@ -81,7 +81,11 @@ your-project/
       "frontend_agent",
       "backend_agent",
       "db_agent",
-      "qa_agent"
+      "qa_agent",
+      "devops_agent",      // NEW: DevOps & Infrastructure
+      "security_agent",    // NEW: Security Auditing
+      "docs_agent",        // NEW: Documentation
+      "ux_ui_agent"        // NEW: Design Systems
       // Omit agents you don't need
     ]
   }
