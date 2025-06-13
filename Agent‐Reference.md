@@ -231,6 +231,8 @@ Audits code for vulnerabilities and implements security best practices.
 - **Data Protection**: Encryption and secure storage
 - **Input Validation**: Prevents injection attacks
 - **Dependency Audit**: Checks for vulnerable packages
+- **OWASP Best Practices**: Implements security standards
+- **Security Report Generation**: Creates detailed audit reports
 
 ### Security Checks
 - SQL injection prevention
@@ -239,6 +241,20 @@ Audits code for vulnerabilities and implements security best practices.
 - Rate limiting
 - Secure headers
 - Password policies
+- Command injection prevention
+- Path traversal protection
+
+### File Types
+- `.md` for security audit reports
+- `.ts`/`.js` for security implementations
+- Middleware and authentication files
+
+### Example Tasks
+- "Review authentication implementation for security vulnerabilities"
+- "Implement secure session management with JWT"
+- "Audit API endpoints for injection vulnerabilities"
+- "Add rate limiting to prevent brute force attacks"
+- "Create security audit report for the application"
 
 ### Example Recommendations
 ```python
@@ -264,14 +280,36 @@ def secure_login(email: str, password: str) -> Optional[User]:
 ## DevOps Agent
 
 ### Purpose
-Manages deployment, infrastructure, and operational concerns.
+Handles deployment configurations, CI/CD pipelines, containerization, and infrastructure.
 
 ### Capabilities
-- **CI/CD Pipelines**: GitHub Actions, GitLab CI, Jenkins
-- **Containerization**: Docker, Kubernetes configs
-- **Infrastructure**: Terraform, CloudFormation
-- **Monitoring**: Logging, metrics, alerts
-- **Performance**: Caching, CDN configuration
+- **Docker/Dockerfile Generation**: Multi-stage builds with security scanning
+- **CI/CD Pipelines**: GitHub Actions, GitLab CI, CircleCI workflows
+- **Kubernetes Manifests**: Deployment, service, and scaling configs
+- **Cloud Deployment**: Vercel, Netlify, AWS configurations
+- **Infrastructure as Code**: Terraform scripts
+- **Monitoring Setup**: Prometheus, logging configurations
+
+### Supported Technologies
+- **Containerization**: Docker, Docker Compose
+- **Orchestration**: Kubernetes, Helm
+- **CI/CD**: GitHub Actions, GitLab CI, CircleCI
+- **Cloud Platforms**: AWS, GCP, Azure, Vercel, Netlify
+- **IaC**: Terraform, CloudFormation
+
+### File Types
+- `Dockerfile`, `docker-compose.yml`
+- `.github/workflows/*.yml`
+- `k8s/*.yaml`
+- `vercel.json`, `netlify.toml`
+- `*.tf` for Terraform
+
+### Example Tasks
+- "Create a Dockerfile for a Python Flask application"
+- "Set up GitHub Actions workflow for CI/CD"
+- "Create Kubernetes deployment configuration"
+- "Configure Vercel deployment for Next.js app"
+- "Set up Docker compose for local development"
 
 ### Example Output
 ```yaml
@@ -308,14 +346,35 @@ jobs:
 ## Documentation Agent
 
 ### Purpose
-Creates and maintains technical documentation, API references, and code comments.
+Generates and maintains project documentation.
 
 ### Capabilities
-- **API Documentation**: OpenAPI/Swagger specs
-- **Code Comments**: Inline documentation
-- **User Guides**: Feature documentation
-- **README Files**: Project setup guides
-- **Architecture Docs**: System design documents
+- **API Documentation**: OpenAPI/Swagger specs, endpoint descriptions
+- **README Generation**: Comprehensive project documentation
+- **Component Documentation**: Props, methods, usage examples
+- **Architecture Diagrams**: System design with mermaid syntax
+- **User Guides**: Tutorials and how-to guides
+- **Code Documentation**: JSDoc, docstrings, inline comments
+
+### Documentation Types
+- **API**: REST/GraphQL endpoint documentation
+- **Component**: UI component usage and props
+- **Architecture**: System design and data flow
+- **Guides**: User and developer tutorials
+- **README**: Project overview and setup
+
+### File Types
+- `.md` for markdown documentation
+- `.yaml` for OpenAPI specifications
+- `README.md` for project docs
+- Component-specific docs in `docs/` folders
+
+### Example Tasks
+- "Create API documentation for user authentication endpoints"
+- "Generate README for the project with setup instructions"
+- "Document the UserProfile component with props and examples"
+- "Create architecture documentation with system diagrams"
+- "Write a user guide for the admin dashboard"
 
 ### Example Output
 ```markdown
@@ -353,21 +412,44 @@ Authenticates a user and returns a JWT token.
 ## UX/UI Agent
 
 ### Purpose
-Focuses on user experience, visual design, and accessibility.
+Handles design systems, UI components, and user experience.
 
 ### Capabilities
-- **Design Systems**: Component libraries and style guides
-- **Wireframes**: Low-fidelity mockups
-- **User Flows**: Navigation and interaction patterns
-- **Accessibility**: WCAG compliance
-- **Responsive Design**: Mobile-first approach
+- **Design System Creation**: Comprehensive color, typography, spacing systems
+- **Color Palette Generation**: Semantic colors with light/dark themes
+- **Typography Systems**: Font scales, line heights, responsive sizing
+- **Component Styling**: Reusable UI component styles
+- **Responsive Layouts**: Grid systems, breakpoints, mobile-first
+- **Animations**: Transitions, micro-interactions, hover effects
+- **Accessibility**: WCAG AA compliance, ARIA labels
 
-### Design Principles
-- Consistency across components
-- Clear visual hierarchy
-- Intuitive navigation
-- Accessible color contrasts
-- Keyboard navigation support
+### Supported Frameworks
+- **CSS**: Vanilla CSS with custom properties
+- **SCSS/Sass**: Advanced styling with mixins
+- **Tailwind CSS**: Utility-first configurations
+- **CSS-in-JS**: Styled-components, Emotion
+- **Design Tokens**: JSON format for design systems
+
+### Design Areas
+- **Color Systems**: Primary, secondary, semantic colors
+- **Typography**: Font families, sizes, weights
+- **Spacing**: Consistent padding/margin systems
+- **Components**: Buttons, cards, forms, modals
+- **Layout**: Grid, flexbox, containers
+- **Animations**: Smooth transitions, loading states
+
+### File Types
+- `.css`, `.scss` for stylesheets
+- `.js` for CSS-in-JS
+- `.json` for design tokens
+- Style files in `styles/` directory
+
+### Example Tasks
+- "Create a design system color palette for a professional web app"
+- "Build a responsive navigation component with mobile menu"
+- "Implement dark mode theme with CSS variables"
+- "Create a consistent spacing system using rem units"
+- "Design an accessible form component with proper labels"
 
 ### Example Recommendations
 ```css
