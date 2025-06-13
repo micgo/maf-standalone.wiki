@@ -237,6 +237,34 @@ rm -rf .maf_messages/*
 maf reset
 ```
 
+### Event-Driven Mode Not Processing Messages
+
+**Problem**: `Agents in event-driven mode not processing tasks`
+
+**Solutions**:
+
+1. **Update to latest version** (includes inbox processing fix):
+```bash
+git pull origin main
+pip install -e . --upgrade
+```
+
+2. **Use polling mode** as temporary workaround:
+```bash
+maf launch --mode polling
+```
+
+3. **Check message inbox**:
+```bash
+# See if messages are queued
+ls -la .maf_messages/*/inbox/
+
+# Clear stale messages
+rm -rf .maf_messages/*/inbox/*
+```
+
+**Note**: This issue was fixed in version 0.1.1 where agents now process inbox messages on startup.
+
 ## Task Execution Problems
 
 ### Tasks Stuck in Pending
