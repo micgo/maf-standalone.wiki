@@ -45,15 +45,14 @@ MAF orchestrates specialized AI agents, each with specific expertise:
 ┌───────────────────────────▼─────────────────────────────────┐
 │                      Event Bus System                        │
 │                  (Publish / Subscribe)                       │
-└──┬──────────┬──────────┬──────────┬──────────┬─────────────┘
-   │          │          │          │          │
-┌──▼───┐  ┌──▼───┐  ┌──▼───┐  ┌──▼───┐  ┌──▼───┐
-│Front │  │Back  │  │ DB   │  │ QA   │  │ Sec  │
-│end   │  │end   │  │Agent │  │Agent │  │Agent │
-│Agent │  │Agent │  │      │  │      │  │      │
-└──────┘  └──────┘  └──────┘  └──────┘  └──────┘
-    │          │          │          │          │
-┌───▼──────────▼──────────▼──────────▼──────────▼────────────┐
+└──┬────┬────┬────┬────┬────┬────┬────┬────┬─────────────────┘
+   │    │    │    │    │    │    │    │    │
+┌──▼─┐┌─▼─┐┌─▼─┐┌─▼─┐┌─▼─┐┌─▼─┐┌─▼─┐┌─▼─┐┌─▼──┐
+│FE  ││BE ││DB ││QA ││Sec││Dev││Doc││UX ││... │
+│Agt ││Agt││Agt││Agt││Agt││Ops││Agt││UI ││    │
+└────┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└────┘
+   │    │    │    │    │    │    │    │    │
+┌──▼────▼────▼────▼────▼────▼────▼────▼────▼─────────────────┐
 │                    File Integration Layer                    │
 │                 (Smart Code Consolidation)                   │
 └─────────────────────────────────────────────────────────────┘
@@ -79,10 +78,19 @@ MAF orchestrates specialized AI agents, each with specific expertise:
 - Maintains event history for debugging
 
 #### Specialized Agents
-- Receive tasks via events
-- Process tasks using configured LLMs
-- Publish results back to event bus
-- Handle domain-specific logic
+- **Frontend (FE)**: UI components, styling, user interactions
+- **Backend (BE)**: API endpoints, business logic, integrations
+- **Database (DB)**: Schema design, queries, migrations
+- **QA**: Testing, code review, quality assurance
+- **Security (Sec)**: Vulnerability scanning, security implementations
+- **DevOps**: CI/CD, Docker, deployment configurations
+- **Documentation (Doc)**: API docs, READMEs, guides
+- **UX/UI**: Design systems, mockups, accessibility
+- Each agent:
+  - Receives tasks via events
+  - Processes tasks using configured LLMs
+  - Publishes results back to event bus
+  - Handles domain-specific logic
 
 #### File Integration Layer
 - Consolidates agent outputs
