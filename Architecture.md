@@ -251,8 +251,8 @@ def login_user(username: str, password: str) -> Dict[str, Any]:
 ```
 
 ### Persistence
-- State saved to `.maf_state.json`
-- Event history in `.maf_messages/`
+- State saved to `.maf/state.json`
+- Event history in `.maf/message_queues/`
 - Logs in `.maf_logs/`
 
 ## Extensibility
