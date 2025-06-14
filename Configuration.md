@@ -19,8 +19,9 @@ This guide covers all configuration options for the Multi-Agent Framework.
 your-project/
 ├── .maf-config.json      # Main configuration
 ├── .env                  # API keys and secrets
-├── .maf_state.json       # Runtime state (auto-generated)
-└── .maf_messages/        # Message queue (auto-generated)
+└── .maf/                 # Runtime directory (auto-generated)
+    ├── state.json        # Framework state tracking
+    └── message_queues/   # Agent message queues
 ```
 
 ### Configuration Hierarchy
@@ -39,8 +40,8 @@ your-project/
   "description": "A Next.js application with AI agents",
   "version": "1.0.0",
   "framework_config": {
-    "state_file": ".maf_state.json",
-    "message_queue_dir": ".maf_messages",
+    "state_file": ".maf/state.json",
+    "message_queue_dir": ".maf/message_queues",
     "log_dir": ".maf_logs",
     "temp_dir": ".maf_temp"
   }
