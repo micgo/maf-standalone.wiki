@@ -15,7 +15,7 @@ This guide provides detailed instructions for installing and setting up the Mult
 ## Prerequisites
 
 ### System Requirements
-- **Python**: 3.8 or higher
+- **Python**: 3.10 or higher
 - **Memory**: 4GB RAM minimum (8GB recommended)
 - **Storage**: 500MB for framework + space for your projects
 - **OS**: Linux, macOS, or Windows 10/11
@@ -23,7 +23,7 @@ This guide provides detailed instructions for installing and setting up the Mult
 ### Required Software
 ```bash
 # Check Python version
-python --version  # Should be 3.8+
+python --version  # Should be 3.10+
 
 # Check pip
 pip --version
@@ -110,8 +110,9 @@ maf init
 This creates:
 - `.maf-config.json` - Project configuration
 - `.env.example` - Template for API keys
-- `.maf_state.json` - Framework state tracking
-- `.maf_messages/` - Agent message queue
+- `.maf/` - Runtime directory containing:
+  - `state.json` - Framework state tracking
+  - `message_queues/` - Agent message queues
 - `.maf_logs/` - Log files
 
 ### 2. Configure API Keys
