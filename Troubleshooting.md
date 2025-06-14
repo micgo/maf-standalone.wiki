@@ -24,7 +24,7 @@ This guide helps you resolve common issues with the Multi-Agent Framework.
 # Check Python version
 python --version
 
-# Install Python 3.8+ using pyenv
+# Install Python 3.10+ using pyenv
 curl https://pyenv.run | bash
 pyenv install 3.11.7
 pyenv global 3.11.7
@@ -67,7 +67,7 @@ print(sys.path)
 **Solutions**:
 ```bash
 # Fix directory permissions
-chmod -R u+w .maf_messages .maf_logs
+chmod -R u+w .maf/message_queues .maf_logs
 
 # Run with proper user
 sudo chown -R $USER:$USER .
@@ -233,7 +233,7 @@ maf config set event_bus.type "in_memory"
 
 2. Clear message queue:
 ```bash
-rm -rf .maf_messages/*
+rm -rf .maf/message_queues/*
 maf reset
 ```
 
@@ -257,10 +257,10 @@ maf launch --mode polling
 3. **Check message inbox**:
 ```bash
 # See if messages are queued
-ls -la .maf_messages/*/inbox/
+ls -la .maf/message_queues/*_inbox.json
 
 # Clear stale messages
-rm -rf .maf_messages/*/inbox/*
+rm -rf .maf/message_queues/*_inbox.json
 ```
 
 **Note**: This issue was fixed in version 0.1.1 where agents now process inbox messages on startup.
@@ -289,7 +289,7 @@ maf trigger "Simple test task" --agents backend_agent
 3. Debug task state:
 ```python
 import json
-with open('.maf_state.json') as f:
+with open('.maf/state.json') as f:
     state = json.load(f)
     print(json.dumps(state['active_tasks'], indent=2))
 ```
@@ -410,7 +410,7 @@ maf reset --hard
 find .maf_logs -type f -mtime +7 -delete
 
 # Clean message queue
-rm -rf .maf_messages/processed/*
+rm -rf .maf/message_queues/*
 ```
 
 ## Integration Problems
@@ -521,7 +521,7 @@ def check_health():
         "api_keys": any(os.getenv(k) for k in 
                        ["GEMINI_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"]),
         "directories": all(os.path.exists(d) for d in 
-                          [".maf_messages", ".maf_logs"])
+                          [".maf/message_queues", ".maf_logs"])
     }
     
     for check, passed in checks.items():
@@ -547,7 +547,7 @@ while true; do
     echo "Memory: $(free -h | grep Mem | awk '{print $3"/"$2}')"
     echo "CPU: $(top -bn1 | grep "Cpu(s)" | awk '{print $2"%"}')"
     echo "Agents: $(ps aux | grep -c "[m]af.*agent")"
-    echo "Messages: $(find .maf_messages -type f | wc -l)"
+    echo "Messages: $(find .maf/message_queues -type f | wc -l)"
     sleep 5
 done
 EOF
